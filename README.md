@@ -1,20 +1,58 @@
 # MarineGuard AI
 
-Underwater marine debris detection on the **SeaClear** dataset (29 fine-grained classes) using **YOLOv8n** (`imgsz=640`), paired with downstream ecological priority scoring (**XGBoost**) and grounded cleanup guidance (**Local RAG + LLM**).
+An end-to-end underwater marine debris detection, ecological triage scoring, and evidence-grounded decision-support pipeline built for final-year B.Tech engineering evaluation.
 
-## Detection Benchmark (`YOLOv8n`, `imgsz=640`)
+## Architecture Overview
 
-| Stage | Split | `mAP50` | `mAP50-95` | Precision | Recall | Notes |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| **M0 (Baseline)** | Smoke subset | `0.340` | `0.209` | — | — | Initial pipeline verification |
-| **M1 (Full Train, 20 ep)** | `val` (773 imgs) | `0.486` | `0.343` | `0.744` | `0.418` | Trained on Tesla T4 (`train_20ep_t4`) |
-| **M1 (Held-Out Eval)** | `test` (773 imgs) | **`0.5648`** | **`0.4130`** | **`0.7669`** | **`0.4900`** | `4.1 ms` inference per image on T4 |
+1. Module 1 - Underwater Object Detection (YOLOv8n)
+   - Trained on the 29-class SeaClear marine debris dataset (20 epochs, imgsz=640, release v0.1-m1-yolov8n).
+   - Detects debris categories (net_plastic, rope_plastic, rope_fiber, bottle_plastic, etc.) and outputs bounding boxes and confidence scores.
+2. Module 2 - Scene Feature Engineering and Priority Scoring (XGBoost v2)
+   - src/feature_extractor.py aggregates raw YOLO detections into 14 scene-level indicators (counts, area ratios, confidence stats, entanglement/plastic counts, and hazard-weighted area).
+   - models/priority_model_v2.json predicts a provisional 0-100 triage urgency score (Low: 0-30, Medium: 31-60, High: 61-100).
+   - src/priority_predictor.py unifies detection, feature extraction, and priority inference inside MarineGuardPriorityPredictor.
+3. Module 3 - Evidence-Grounded Ecological Advisor (LLM + RAG) [Next]
+   - Retrieves relevant guidance from marine debris references (IUCN, IMO MARPOL Annex V, NOAA) using detected classes and scene priority outputs.
+4. Module 4 - Interactive Decision-Support Dashboard (Streamlit + SQLite) [Planned]
+   - Displays annotated underwater imagery, priority triage cards, historical logs, and cited ecological guidance.
 
-## Key Takeaways & Limitations
-- **Strong performance on key debris types:** High detection accuracy on `bag_plastic` (`0.995` mAP50), `tire_rubber` (`0.990`), `tube_cement` (`0.973`), `boot_rubber` (`0.934`), and `net_plastic` (`0.855`).
-- **Class imbalance:** Rare classes with very few test instances (such as `sanitaries_plastic`, `cardboard_paper`, and `lid_plastic`) remain challenging and motivate targeted underwater augmentation (`M2`) and downstream risk prioritization.
+## Verified Benchmark Results
 
-## Planned Next Steps
-1. **M2 Ablation:** Evaluate underwater-focused augmentations (`degrees`, `mixup`, `copy_paste`) on the same held-out `test` split.
-2. **Ecological Priority Scorer:** Rank detections by hazard type, relative size, and density using **XGBoost**.
-3. **Interactive Application:** Combine retrieved marine conservation guidelines (**RAG + LLM**) with priority scores in a **Streamlit** interface.
+### Module 1: YOLOv8n (v0.1-m1-yolov8n)
+- Held-out SeaClear Test Split (773 images): mAP50 = 0.5648, mAP50-95 = 0.4130, inference ~4.1 ms/image.
+- 231-Image Paired Diagnostic Audit (conf=0.25): 1,059 ground-truth boxes vs. 540 predicted boxes (71.4% under-predicted; rope_fiber over-predicted 166 vs. 84 ground-truth).
+
+### Module 2: Scene Priority Scorer (priority_model_v2.json)
+- Target Definition: Rule-derived 0-100 proxy urgency rubric from ground-truth annotations (entanglement risk, hazard-weighted coverage, object accumulation, and material persistence). Note: This is a transparent proxy triage target rather than field-measured ecological ground truth.
+- Split (n = 231 paired scenes): 149 train / 35 validation / 47 held-out test (X extracted strictly from live YOLOv8n predictions).
+- Mean Baseline: MAE = 19.83, RMSE = 22.13, R2 = -0.0025
+- Ridge (adj): MAE = 16.13, RMSE = 19.43, R2 = 0.2276
+- Random Forest (adj): MAE = 15.89, RMSE = 20.21, R2 = 0.1640
+- XGBoost v2 (adj + mono): MAE = 16.13, RMSE = 19.74, R2 = 0.2028
+
+## Repository Structure
+
+- data/priority_labels_231.csv
+- data/scene_features_231.csv
+- models/feature_columns_v2.json
+- models/priority_model_v2.json
+- reports/model_evaluation/module2_eval_summary.json
+- src/feature_extractor.py
+- src/priority_predictor.py
+- .gitignore
+
+## Quickstart
+
+```python
+from src.priority_predictor import MarineGuardPriorityPredictor
+
+predictor = MarineGuardPriorityPredictor(
+    yolo_weights_path="path/to/best.pt",
+    xgb_model_path="models/priority_model_v2.json",
+    feature_columns_path="models/feature_columns_v2.json",
+)
+
+result = predictor.predict_image("sample_underwater.jpg")
+print(result["priority_score"], result["priority_band"])
+print(result["detections"])
+```
