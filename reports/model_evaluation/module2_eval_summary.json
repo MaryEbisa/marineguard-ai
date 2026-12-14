@@ -1,0 +1,45 @@
+{
+  "yolo_model": {
+    "checkpoint": "runs_colab/train_20ep_t4/weights/best.pt",
+    "release_tag": "v0.1-m1-yolov8n",
+    "epochs": 20,
+    "test_images": 773,
+    "mAP50": 0.5648,
+    "mAP50_95": 0.413,
+    "paired_audit_images": 231,
+    "paired_gt_boxes": 1059,
+    "paired_pred_boxes": 540,
+    "under_predicted_pct": 71.4
+  },
+  "priority_model_v2": {
+    "model_file": "models/priority_model_v2.json",
+    "target_type": "proxy_priority_score_from_gt_annotations (0-100)",
+    "split_sizes": {
+      "train": 149,
+      "val": 35,
+      "test": 47
+    },
+    "test_metrics": {
+      "mean_baseline": {
+        "MAE": 19.83,
+        "RMSE": 22.13,
+        "R2": -0.0025
+      },
+      "ridge_adj": {
+        "MAE": 16.13,
+        "RMSE": 19.43,
+        "R2": 0.2276
+      },
+      "random_forest_adj": {
+        "MAE": 15.89,
+        "RMSE": 20.21,
+        "R2": 0.164
+      },
+      "xgboost_v2_adj_mono": {
+        "MAE": 16.13,
+        "RMSE": 19.74,
+        "R2": 0.2028
+      }
+    }
+  }
+}

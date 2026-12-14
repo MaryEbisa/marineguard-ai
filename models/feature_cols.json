@@ -1,0 +1,10 @@
+[
+  "num_detections",
+  "total_area_ratio",
+  "max_area_ratio",
+  "mean_conf",
+  "entanglement_count",
+  "plastic_count",
+  "unique_classes",
+  "weighted_hazard"
+]
