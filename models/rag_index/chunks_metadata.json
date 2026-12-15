@@ -1,0 +1,83 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunks": [
+    {
+      "chunk_id": "iucn_marine_plastics_brief.md::chunk_0",
+      "source_file": "iucn_marine_plastics_brief.md",
+      "section": "IUCN Marine Plastic Pollution Reference Brief",
+      "text": "# IUCN Marine Plastic Pollution Reference Brief"
+    },
+    {
+      "chunk_id": "iucn_marine_plastics_brief.md::chunk_0",
+      "source_file": "iucn_marine_plastics_brief.md",
+      "section": "Persistence and Fragmentation of Marine Plastics",
+      "text": "Synthetic polymers such as polypropylene, polyethylene, nylon, and PET resist microbial degradation in marine environments. Instead of biodegrading, macro-plastics undergo photodegradation and mechanical abrasion, fragmenting into microplastics that persist across benthic and pelagic habitats for decades to centuries."
+    },
+    {
+      "chunk_id": "iucn_marine_plastics_brief.md::chunk_0",
+      "source_file": "iucn_marine_plastics_brief.md",
+      "section": "Ecological Impacts of Derelict Fishing Gear and Packaging",
+      "text": "Discarded synthetic nets, lines, and ropes pose high physical entanglement hazards to sea turtles, marine mammals, diving seabirds, and benthic invertebrates. Plastic bottles, bags, and food wrappers contribute to ingestion risks, smothering of benthic organisms, and transport of invasive species or adsorbed chemical pollutants."
+    },
+    {
+      "chunk_id": "iucn_marine_plastics_brief.md::chunk_0",
+      "source_file": "iucn_marine_plastics_brief.md",
+      "section": "Triage and Mitigation Priorities",
+      "text": "Source-reduction policies, port reception facilities, and targeted retrieval of high-entanglement synthetic gear near sensitive habitats (coral reefs, seagrass beds, and coastal nurseries) are prioritized because derelict nets and ropes continue causing ecological damage long after loss."
+    },
+    {
+      "chunk_id": "marpol_annex_v_guidelines.md::chunk_0",
+      "source_file": "marpol_annex_v_guidelines.md",
+      "section": "IMO MARPOL Annex V \u2014 Prevention of Pollution by Garbage from Ships",
+      "text": "# IMO MARPOL Annex V \u2014 Prevention of Pollution by Garbage from Ships"
+    },
+    {
+      "chunk_id": "marpol_annex_v_guidelines.md::chunk_0",
+      "source_file": "marpol_annex_v_guidelines.md",
+      "section": "Prohibition on Discharge of Plastics and Synthetic Fishing Gear",
+      "text": "Under MARPOL Annex V (Regulation 3), the discharge into the sea of all plastics\u2014including synthetic ropes, synthetic fishing nets, plastic garbage bags, and incinerator ashes from plastic products\u2014is strictly prohibited in all sea areas, both inside and outside Special Areas."
+    },
+    {
+      "chunk_id": "marpol_annex_v_guidelines.md::chunk_0",
+      "source_file": "marpol_annex_v_guidelines.md",
+      "section": "Accidental Loss and Reporting of Fishing Gear (MEPC.295(71))",
+      "text": "Under the 2017 Guidelines for the Implementation of MARPOL Annex V (Resolution MEPC.295(71)), vessels are required to take reasonable precautions to prevent the accidental loss of fishing gear, including gear marking and retrieval equipment. Any accidental loss or discharge of fishing gear that poses a significant threat to the marine environment or navigation must be recorded in the Garbage Record Book and reported to the flag State and coastal State."
+    },
+    {
+      "chunk_id": "marpol_annex_v_guidelines.md::chunk_1",
+      "source_file": "marpol_annex_v_guidelines.md",
+      "section": "Accidental Loss and Reporting of Fishing Gear (MEPC.295(71))",
+      "text": "State."
+    },
+    {
+      "chunk_id": "marpol_annex_v_guidelines.md::chunk_0",
+      "source_file": "marpol_annex_v_guidelines.md",
+      "section": "Non-Plastic Wastes (Glass, Metal, and Fiber)",
+      "text": "While non-plastic wastes such as glass, metal, and natural-fiber materials have stricter distance-from-land rules and Special Area prohibitions, persistent synthetic materials remain the highest regulatory priority due to zero permitted operational discharge."
+    },
+    {
+      "chunk_id": "noaa_entanglement_ghost_fishing.md::chunk_0",
+      "source_file": "noaa_entanglement_ghost_fishing.md",
+      "section": "NOAA Marine Debris Program \u2014 Entanglement and Ghost Fishing Guidance",
+      "text": "# NOAA Marine Debris Program \u2014 Entanglement and Ghost Fishing Guidance"
+    },
+    {
+      "chunk_id": "noaa_entanglement_ghost_fishing.md::chunk_0",
+      "source_file": "noaa_entanglement_ghost_fishing.md",
+      "section": "Ghost Fishing and Derelict Fishing Gear (DFG)",
+      "text": "Derelict fishing gear\u2014including gillnets, trawl nets, traps, pots, and monofilament or braided ropes\u2014continues to capture and kill fish, crustaceans, and protected marine wildlife without human control, a process known as ghost fishing. Weighted or snagged nets on reefs and rocky substrates also cause physical abrasion and breakage of benthic habitats."
+    },
+    {
+      "chunk_id": "noaa_entanglement_ghost_fishing.md::chunk_0",
+      "source_file": "noaa_entanglement_ghost_fishing.md",
+      "section": "Entanglement Hazards of Ropes and Fibers",
+      "text": "Vertical and bottom-lying ropes, lines, and fibrous cordage create entanglement loops that restrict swimming, impair feeding, cause deep lacerations or amputations, and lead to drowning in air-breathing marine animals. Even short sections of synthetic or heavy-gauge rope present elevated entanglement risk compared to rigid containers."
+    },
+    {
+      "chunk_id": "noaa_entanglement_ghost_fishing.md::chunk_0",
+      "source_file": "noaa_entanglement_ghost_fishing.md",
+      "section": "Debris Removal Triage Criteria",
+      "text": "Field assessment teams typically prioritize marine debris removal using four factors: 1. Wildlife entanglement or ghost-fishing potential (nets, lines, ropes, traps). 2. Habitat sensitivity and benthic smothering or abrasion risk. 3. Debris accumulation density and total area footprint. 4. Material persistence (synthetic polymers vs. rapidly corroding or natural materials) and safe diver/ROV accessibility."
+    }
+  ]
+}
